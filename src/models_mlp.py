@@ -96,11 +96,12 @@ def train_mlp(
     """Train with Adam and early stopping on validation PR-AUC; return the BEST model, history, info."""
     torch.manual_seed(seed)
     gen = torch.Generator().manual_seed(seed)
-    # np.require copies only if the array is read-only (torch warns on non-writable arrays)
+    # Arrays read from parquet are read-only and torch warns on non-writable arrays:
+    # np.require copies X only if needed; np.array always copies the (small) label vectors.
     Xt = torch.from_numpy(np.require(X_train, np.float32, ["C", "W"]))
     Xv = torch.from_numpy(np.require(X_val, np.float32, ["C", "W"]))
-    yt = torch.as_tensor(y_train, dtype=torch.float32).unsqueeze(1)
-    yv = torch.as_tensor(y_val, dtype=torch.float32).unsqueeze(1)
+    yt = torch.from_numpy(np.array(y_train, dtype=np.float32)).unsqueeze(1)
+    yv = torch.from_numpy(np.array(y_val, dtype=np.float32)).unsqueeze(1)
     model = MLP(Xt.shape[1], cfg["hidden"], cfg["dropout"])
     loss_fn = make_loss(y_train)
     optimizer = torch.optim.Adam(model.parameters(), lr=cfg["lr"], weight_decay=cfg["weight_decay"])
