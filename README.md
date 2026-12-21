@@ -4,7 +4,9 @@ Assignment 1, Deep Learning in Cybersecurity. Solo work. Generative AI (Claude C
 
 ## Summary
 
-TODO_SUMMARY
+On the held-out test set (329,874 deduplicated flows, evaluated only in notebook 05, with the threshold chosen on validation), HistGradientBoosting is the best model: PR-AUC 0.99993, F1 0.99717, FPR 0.00039 (109 false alarms and 176 missed attacks). The MLP (mean of seeds 42/43/44) reaches PR-AUC 0.99967 ± 1.9e-05, F1 0.99401 and FPR 0.00080, with about 10x faster inference than HGB (3.1 vs 30.1 ms per 10k flows); logistic regression is clearly weaker (PR-AUC 0.97612, F1 0.93432, FPR 0.01236). A naive pipeline (no deduplication, scaler fitted before a random split, Destination Port kept) does not simply score higher: with the same HGB model its recall rises from 0.99651 to 0.99903 because copied test rows are answered from memory, while its false alarms grow from 109 to 225 (PR-AUC 0.99989 vs 0.99993), mostly from conflicting-label rows it keeps (notebook 06).
+
+*Numbers above were filled in by a script from* `results/tables/test_metrics.csv` and `results/tables/leakage_comparison.csv`.
 
 ## Where to find each graded item
 
@@ -24,7 +26,6 @@ Cells needed for the report screenshots (Appendix A) are marked in the notebooks
 ```bash
 python -m venv .venv
 .venv\Scripts\activate            # Windows (Linux/macOS: source .venv/bin/activate)
-pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements.txt
 python -m ipykernel install --user --name dlc-a1 --display-name "Python (dlc-a1)"
 ```
@@ -51,7 +52,21 @@ python -m pytest -v tests
 
 Notebook 02 writes the cleaned splits and the fitted pipeline to `artifacts/`; notebooks 03-06 load them. Notebook 06 needs `results/tables/baseline_search.csv` (03) and `test_metrics.csv` (05).
 
-TODO_RUNTIMES
+## Measured run times
+
+Wall time of `jupyter nbconvert --execute` for each notebook, one full run 01 -> 06 in order on the laptop below, plugged in to AC power. Times on battery power were noticeably slower and vary between runs, so treat them as approximate:
+
+| Notebook | Seconds | Minutes |
+|---|---:|---:|
+| `01_audit.ipynb` | 35 | 0.6 |
+| `02_clean_split.ipynb` | 83 | 1.4 |
+| `03_baselines.ipynb` | 197 | 3.3 |
+| `04_mlp.ipynb` | 536 | 8.9 |
+| `05_evaluation.ipynb` | 18 | 0.3 |
+| `06_leakage.ipynb` | 120 | 2.0 |
+| **Total** | **989** | **16.5** |
+
+Hardware: Intel Core i5-12450H, 15.7 GB RAM, Windows 11, CPU only (no GPU), Python 3.11.9. This timing run re-executed notebook 05 (the test evaluation) only to measure time, with no decision taken from it; every quality metric in `results/tables/` was compared with the previous run and is identical, only time columns changed. Training and inference times inside the notebooks (`train_time_s`, `infer_ms_per_10k`) come from the same run.
 
 ## Seeds and reproducibility
 
