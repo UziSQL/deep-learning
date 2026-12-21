@@ -1,0 +1,10 @@
+day,exact_duplicate,conflicting_label,has_nan,has_inf,negative_in_nonneg_col,broken_label
+Monday,27012,33,64,437,299597,0
+Tuesday,31561,33,201,264,257104,0
+Wednesday,98223,5368,1008,1297,336224,0
+Thursday-Morning-WebAttacks,16152,9,20,135,102633,2180
+Thursday-Afternoon-Infilteration,48347,620,18,207,164703,0
+Friday-Morning,19582,10,28,122,118643,0
+Friday-Afternoon-DDos,8217,11,4,34,88407,0
+Friday-Afternoon-PortScan,82106,1060,15,371,77116,0
+TOTAL,331200,7144,1358,2867,1444427,2180

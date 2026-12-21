@@ -1,0 +1,9 @@
+keep,identical_copies (dropped in Task 2)
+Total Fwd Packets,Subflow Fwd Packets
+Total Backward Packets,Subflow Bwd Packets
+Fwd Packet Length Mean,Avg Fwd Segment Size
+Bwd Packet Length Mean,Avg Bwd Segment Size
+Fwd PSH Flags,SYN Flag Count
+Bwd PSH Flags,"Bwd URG Flags, Fwd Avg Bytes/Bulk, Fwd Avg Packets/Bulk, Fwd Avg Bulk Rate, Bwd Avg Bytes/Bulk, Bwd Avg Packets/Bulk, Bwd Avg Bulk Rate"
+Fwd URG Flags,CWE Flag Count
+Fwd Header Length,Fwd Header Length.1
