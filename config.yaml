@@ -44,7 +44,7 @@ split:
 baselines:
   tune_subsample: 300000             # stratified subsample of TRAIN used only for the grid search
   logreg:
-    C: [0.01, 0.1, 1, 10]
+    C: [0.01, 0.1, 1, 10, 100]
     max_iter: 1000
   hgb:
     learning_rate: [0.05, 0.1, 0.2]

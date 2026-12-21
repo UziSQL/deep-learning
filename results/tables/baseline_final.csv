@@ -1,3 +1,3 @@
 model,val_pr_auc,train_time_s,converged,best_params
-LogReg,0.9776053515345364,47.396202200005064,True,C=10.0
-HGB,0.9999535890013004,57.927330899983644,True,"learning_rate=0.05, max_leaf_nodes=63, max_iter=200"
+LogReg,0.9776053515345364,124.3465193999873,True,C=10.0
+HGB,0.9999535890013004,88.51938849998987,True,"learning_rate=0.05, max_leaf_nodes=63, max_iter=200"
