@@ -49,19 +49,21 @@ def non_negative_columns(features: list[str], patterns: list[str]) -> list[str]:
 def clip_negatives_with_flags(
     df: pd.DataFrame, columns: list[str], suffix: str = "_neg"
 ) -> tuple[pd.DataFrame, list[str]]:
-    """Clip negatives to 0 and add a 0/1 flag per column that had negatives.
+    """Clip negatives to 0 and add a 0/1 flag for EVERY listed column.
 
     The flag keeps the information that -1 means 'not observed' (e.g. Init_Win_bytes_*),
-    while the clipped value makes log1p safe. Returns (df, flag column names).
+    while the clipped value makes log1p safe. A flag is added for every listed column,
+    whether or not it has negatives here, so this step never looks at the data to decide
+    its output columns; flags that are constant in TRAIN are later removed by the
+    train-fitted VarianceThreshold. Returns (df, flag column names).
     """
     df = df.copy()
     flags = []
     for col in columns:
         neg = (df[col] < 0).to_numpy()
-        if neg.any():
-            df[col + suffix] = neg.astype(np.float32)
-            df.loc[neg, col] = 0.0
-            flags.append(col + suffix)
+        df[col + suffix] = neg.astype(np.float32)
+        df.loc[neg, col] = 0.0
+        flags.append(col + suffix)
     return df, flags
 
 

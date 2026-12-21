@@ -84,8 +84,15 @@ def test_mlp_forward_shape():
 
 def test_label_fix_and_negative_clipping():
     assert fix_labels(pd.Series(["Web Attack \ufffd XSS"])).iloc[0] == "Web Attack - XSS"
-    df = pd.DataFrame({"Init_Win_bytes_forward": np.array([-1, 5, 0], dtype="float32")})
-    out, flags = clip_negatives_with_flags(df, ["Init_Win_bytes_forward"])
-    assert flags == ["Init_Win_bytes_forward_neg"]
+    df = pd.DataFrame(
+        {
+            "Init_Win_bytes_forward": np.array([-1, 5, 0], dtype="float32"),
+            "Flow Duration": np.array([3, 4, 5], dtype="float32"),  # no negatives
+        }
+    )
+    out, flags = clip_negatives_with_flags(df, ["Init_Win_bytes_forward", "Flow Duration"])
+    # a flag exists for every listed column, independent of the data (no data-driven schema)
+    assert flags == ["Init_Win_bytes_forward_neg", "Flow Duration_neg"]
     assert out["Init_Win_bytes_forward"].tolist() == [0, 5, 0]
     assert out["Init_Win_bytes_forward_neg"].tolist() == [1, 0, 0]
+    assert out["Flow Duration_neg"].tolist() == [0, 0, 0]

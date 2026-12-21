@@ -37,6 +37,9 @@ split:
   train: 0.70
   val: 0.15
   test: 0.15
+  # Stratify by the original attack label: keeps the binary attack share equal in all
+  # splits AND puts every attack type (even Heartbleed, 11 rows) into train, val and test.
+  stratify: label_orig
 
 baselines:
   tune_subsample: 300000             # stratified subsample of TRAIN used only for the grid search

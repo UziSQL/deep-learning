@@ -1,0 +1,7 @@
+step,rows,features,rows_removed
+raw data,2830743,78,0
+2.1 drop columns,2830743,63,0
+2.3a remove exact duplicates,2199785,63,630958
+2.3b remove conflicting-label groups,2199163,63,622
+"2.4-2.5 clip negatives (+flags), Inf->NaN",2199163,85,0
+2.5b second dedup + conflict pass,2199160,85,3
