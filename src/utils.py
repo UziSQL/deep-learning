@@ -34,6 +34,14 @@ def path_from_config(cfg: dict[str, Any], key: str) -> Path:
     return p
 
 
+def rel_path(path: str | Path) -> str:
+    """Path relative to the repository root with forward slashes, e.g. 'results/tables/x.csv'.
+
+    Used in every printed path so that no absolute local path (user folder) ends up in outputs.
+    """
+    return Path(path).resolve().relative_to(ROOT).as_posix()
+
+
 def set_seed(seed: int) -> None:
     """Seed Python `random`, NumPy and PyTorch (scikit-learn uses explicit random_state)."""
     random.seed(seed)
@@ -113,9 +121,9 @@ def timer(name: str, store: dict[str, float] | None = None) -> Iterator[None]:
     print(f"[time] {name}: {elapsed:,.1f} s")
 
 
-def save_table(df: pd.DataFrame, cfg: dict[str, Any], name: str, index: bool = False) -> Path:
-    """Save a small result table as CSV to results/tables/<name>.csv."""
+def save_table(df: pd.DataFrame, cfg: dict[str, Any], name: str, index: bool = False) -> str:
+    """Save a small result table as CSV to results/tables/<name>.csv; returns the repo-relative path."""
     out = path_from_config(cfg, "tables") / f"{name}.csv"
     df.to_csv(out, index=index)
-    print(f"Saved table -> {out.relative_to(ROOT)}")
-    return out
+    print(f"Saved table -> {rel_path(out)}")
+    return rel_path(out)

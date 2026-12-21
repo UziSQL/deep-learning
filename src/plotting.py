@@ -2,13 +2,12 @@
 
 from __future__ import annotations
 
-from pathlib import Path
 from typing import Any
 
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from src.utils import path_from_config, ROOT
+from src.utils import path_from_config, rel_path
 
 STYLE = {
     "figure.figsize": (9, 4.8),
@@ -65,9 +64,13 @@ def training_curves(history: pd.DataFrame, title: str, best_epoch: int | None = 
     return fig
 
 
-def save_fig(fig: plt.Figure, cfg: dict[str, Any], name: str) -> Path:
-    """Save to results/figures/<name>.png at 150 dpi; the figure is still shown inline."""
+def save_fig(fig: plt.Figure, cfg: dict[str, Any], name: str) -> str:
+    """Save to results/figures/<name>.png at 150 dpi; returns the repo-relative path.
+
+    The figure is still shown inline. In notebooks write `_ = save_fig(...)` so the
+    returned path is not echoed as the cell output.
+    """
     out = path_from_config(cfg, "figures") / f"{name}.png"
     fig.savefig(out)
-    print(f"Saved figure -> {out.relative_to(ROOT)}")
-    return out
+    print(f"Saved figure -> {rel_path(out)}")
+    return rel_path(out)

@@ -93,10 +93,29 @@ def issue_breakdown(df: pd.DataFrame, masks: dict[str, np.ndarray], by: str) -> 
 
 
 def negative_values(df: pd.DataFrame, features: list[str]) -> pd.DataFrame:
-    """Number of negative values and the minimum, for every column that has negatives."""
-    values = df[features]
-    table = pd.DataFrame({"n_negative": (values < 0).sum(), "min_value": values.min()})
-    return table[table["n_negative"] > 0].sort_values("n_negative", ascending=False)
+    """Per column with negatives: rows affected, share of all rows, most frequent negative value.
+
+    `mode_share_of_negatives` tells whether the negatives are one repeated code (a sentinel
+    such as -1, share close to 1) or spread over many values (noise / glitches).
+    """
+    rows = []
+    for col in features:
+        negatives = df.loc[df[col] < 0, col]
+        if negatives.empty:
+            continue
+        counts = negatives.value_counts()
+        rows.append(
+            {
+                "column": col,
+                "rows_with_negative": len(negatives),
+                "share_of_all_rows": len(negatives) / len(df),
+                "most_frequent_negative": float(counts.index[0]),
+                "mode_share_of_negatives": counts.iloc[0] / len(negatives),
+                "min_value": float(negatives.min()),
+            }
+        )
+    table = pd.DataFrame(rows).set_index("column")
+    return table.sort_values("rows_with_negative", ascending=False)
 
 
 def constant_columns(df: pd.DataFrame, features: list[str]) -> list[str]:
@@ -111,6 +130,12 @@ def identical_column_groups(df: pd.DataFrame, features: list[str]) -> list[list[
         values = pd.util.hash_pandas_object(df[col], index=False).to_numpy()
         digests.setdefault(hashlib.md5(values.tobytes()).hexdigest(), []).append(col)
     return [cols for cols in digests.values() if len(cols) > 1]
+
+
+def constant_and_identical(constant_cols: list[str], identical_groups: list[list[str]]) -> list[str]:
+    """Constant columns that also belong to an identical-column group (counted in both findings)."""
+    in_groups = {c for group in identical_groups for c in group}
+    return [c for c in constant_cols if c in in_groups]
 
 
 def broken_labels(df: pd.DataFrame, label_col: str) -> pd.DataFrame:
