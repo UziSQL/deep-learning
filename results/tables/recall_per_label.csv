@@ -1,0 +1,16 @@
+label,total,detected,recall,detected / total,note
+BENIGN,279447,279338,0.999609943924966,"279,338 / 279,447",
+DoS Hulk,25903,25845,0.9977608771184805,"25,845 / 25,903",
+DDoS,19202,19200,0.9998958441828976,"19,200 / 19,202",
+DoS GoldenEye,1542,1542,1.0,"1,542 / 1,542",
+FTP-Patator,890,886,0.9955056179775281,886 / 890,
+DoS slowloris,806,801,0.9937965260545906,801 / 806,
+DoS Slowhttptest,784,782,0.9974489795918368,782 / 784,
+SSH-Patator,483,483,1.0,483 / 483,
+PortScan,278,276,0.9928057553956835,276 / 278,
+Web Attack - Brute Force,220,209,0.95,209 / 220,
+Bot,210,130,0.6190476190476191,130 / 210,
+Web Attack - XSS,98,91,0.9285714285714286,91 / 98,
+Infiltration,6,2,,2 / 6,too few samples: counts only
+Web Attack - Sql Injection,3,2,,2 / 3,too few samples: counts only
+Heartbleed,2,2,,2 / 2,too few samples: counts only

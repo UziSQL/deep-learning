@@ -1,0 +1,11 @@
+error,label_orig,day,score,Flow Duration,Total Fwd Packets,Total Backward Packets,Total Length of Fwd Packets,Flow Bytes/s,Init_Win_bytes_forward,Init_Win_bytes_backward
+FN (missed attack),DDoS,Friday-Afternoon-DDos,0.004720759544647251,2.072951e+06,2.0,0.0,12.0,5.788849,256.0,0.0
+FN (missed attack),Bot,Friday-Morning,0.44064759835382566,1.029619e+06,3.0,3.0,0.0,17.482195,8192.0,0.0
+FN (missed attack),DoS Hulk,Wednesday,0.2588818625219217,385.0,1.0,2.0,6.0,15584.416,0.0,235.0
+FN (missed attack),DoS Hulk,Wednesday,0.4128378097885713,86.0,2.0,0.0,0.0,0.0,251.0,0.0
+FN (missed attack),DoS Hulk,Wednesday,0.42698902910841674,2.0,2.0,0.0,0.0,0.0,274.0,0.0
+FP (false alarm),BENIGN,Wednesday,0.9163843406448884,6.3138864e+07,7.0,0.0,0.0,0.0,29200.0,0.0
+FP (false alarm),BENIGN,Tuesday,0.6355934544320362,723.0,2.0,0.0,0.0,0.0,247.0,0.0
+FP (false alarm),BENIGN,Wednesday,0.6672558972183174,99.0,1.0,1.0,0.0,0.0,243.0,237.0
+FP (false alarm),BENIGN,Monday,0.7381117030132599,1039.0,2.0,0.0,0.0,0.0,264.0,0.0
+FP (false alarm),BENIGN,Friday-Afternoon-PortScan,0.5800591950690457,63.0,2.0,0.0,0.0,0.0,274.0,0.0
