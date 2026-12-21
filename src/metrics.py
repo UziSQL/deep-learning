@@ -49,6 +49,29 @@ def binary_metrics(y_true: np.ndarray, scores: np.ndarray, threshold: float) -> 
     }
 
 
+def subset_metrics(
+    y_true: np.ndarray, scores: np.ndarray, threshold: float, masks: dict[str, np.ndarray]
+) -> pd.DataFrame:
+    """Rows, attacks, recall, FPR, FP and FN at a fixed threshold, for each named subset of rows."""
+    y_pred = scores >= threshold
+    rows = []
+    for name, mask in masks.items():
+        y, p = y_true[mask], y_pred[mask]
+        pos, neg = int(y.sum()), int((y == 0).sum())
+        rows.append(
+            {
+                "subset": name,
+                "rows": int(mask.sum()),
+                "attacks": pos,
+                "recall": float((p & (y == 1)).sum() / pos) if pos else np.nan,
+                "fpr": float((p & (y == 0)).sum() / neg) if neg else np.nan,
+                "fp": int((p & (y == 0)).sum()),
+                "fn": int((~p & (y == 1)).sum()),
+            }
+        )
+    return pd.DataFrame(rows).set_index("subset")
+
+
 def recall_per_label(labels: pd.Series, y_pred: np.ndarray, few_sample: list[str]) -> pd.DataFrame:
     """Detected / total per original label. BENIGN 'recall' is the share correctly NOT flagged."""
     df = pd.DataFrame({"label": labels.to_numpy(), "flagged": y_pred})
